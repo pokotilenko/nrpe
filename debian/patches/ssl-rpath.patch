@@ -1,0 +1,26 @@
+Description: Don't set RUNPATH for openssl library.
+Author: Bas Couwenberg <sebastic@debian.org>
+Forwarded: not-needed
+
+--- a/configure
++++ b/configure
+@@ -7692,7 +7692,7 @@ $as_echo_n "checking for SSL libraries..
+ 				{ $as_echo "$as_me:${as_lineno-$LINENO}: result: found in $SSL_LIB_DIR" >&5
+ $as_echo "found in $SSL_LIB_DIR" >&6; }
+ 
+-				LDFLAGS="$LDFLAGS -L$SSL_LIB_DIR -Wl,-rpath,$SSL_LIB_DIR";
++				LDFLAGS="$LDFLAGS -L$SSL_LIB_DIR";
+ 				LIBS="$LIBS -l`echo $ssl_lib | sed -e 's/^lib//'` -lcrypto";
+ 
+ cat >>confdefs.h <<_ACEOF
+--- a/macros/ax_nagios_get_ssl
++++ b/macros/ax_nagios_get_ssl
+@@ -278,7 +278,7 @@ if test x$SSL_TYPE != xNONE; then
+ 			else
+ 				AC_MSG_RESULT(found in $SSL_LIB_DIR)
+ 
+-				LDFLAGS="$LDFLAGS -L$SSL_LIB_DIR -Wl,-rpath,$SSL_LIB_DIR";
++				LDFLAGS="$LDFLAGS -L$SSL_LIB_DIR";
+ 				LIBS="$LIBS -l`echo $ssl_lib | sed -e 's/^lib//'` -lcrypto";
+ 				AC_DEFINE_UNQUOTED(HAVE_SSL,[1],[Have SSL support])
+ 			fi
